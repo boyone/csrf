@@ -10,15 +10,15 @@ start_container:
 		-p 8000:8000 \
 		laravel_csrf
 
+stop_container:
+	docker stop laravel_csrf
+	docker rm laravel_csrf
+
 list_api:
 	docker exec laravel_csrf php artisan route:list
 
 sh_container:
 	docker exec -it laravel_csrf bash
-
-stop_container:
-	docker stop laravel_csrf
-	docker rm laravel_csrf
 
 start_compose:
 	docker compose up -d
