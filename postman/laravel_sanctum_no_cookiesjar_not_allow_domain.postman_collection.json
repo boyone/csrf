@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "2125aae1-676c-4817-8869-f6c69c99fa67",
+    "name": "laravel_sanctum",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3572919",
+    "_collection_link": "https://api-team-2746.postman.co/workspace/API-Testing-20250320~46729304-1ec4-4f30-91c4-d9a372d276cd/collection/3572919-2125aae1-676c-4817-8869-f6c69c99fa67?action=share&source=collection_link&creator=3572919"
+  },
+  "item": [
+    {
+      "name": "csrf-cookie",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// const xsrfToken = pm.cookies.get(\"XSRF-TOKEN\");",
+              "// console.log(xsrfToken);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/sanctum/csrf-cookie",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["sanctum", "csrf-cookie"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// const jar = pm.cookies.jar();",
+              "",
+              "// jar.get(\"http://localhost:8000\", \"XSRF-TOKEN\", (err, cookie) => {",
+              "//     // console.log(err, cookie);",
+              "//     pm.request.addHeader({",
+              "//         key: \"X-XSRF-TOKEN\", ",
+              "//         value: cookie",
+              "//     });",
+              "",
+              "//     // pm.collectionVariables.set(\"xsrf-token\", cookie);",
+              "// });",
+              "",
+              "// // const xsrf_token = pm.cookies.get(\"XSRF-TOKEN\");",
+              "// // console.log(xsrf_token);",
+              "// // pm.request.addHeader({",
+              "// //         key: \"X-XSRF-TOKEN\", ",
+              "// //         value: \"eyJpdiI6Inl4OXRqVk4xcXpHdXBPY2ZoNHJzNEE9PSIsInZhbHVlIjoiLzU0Nnltc0pjTHF4MzBISnptN0VEU2gweDM2d0ZOZ3htNUplbUMvUXQ5V0h2a0pta2poUlIvTVB1U0s3NXhiS2tKd1NFYzlJSXhsZWdxdEliU1ZNM3BuaUdmaHBFOUlnTTlCQ1IybjBqclJybk9oYlZpYzk2L1RTamhXUmRnRmwiLCJtYWMiOiJhZWE3N2Q3ZWZhYWQ3ZjAxY2I5YzcwYTQ1ZmJiNzkxNzkzMjdmZjY4NDg3YjVhMDU3ZmFmYzQwYTY4MzUwOTNjIiwidGFnIjoiIn0\"",
+              "// //     });"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 204\", function () {",
+              "    // pm.response.to.have.status(200) ;",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "test@example.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "password",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8000/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "user",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// const jar = pm.cookies.jar();",
+              "",
+              "// jar.get(\"http://localhost:8000\", \"XSRF-TOKEN\", (err, cookie) => {",
+              "//     // console.log(err, cookie);",
+              "//     pm.request.addHeader({",
+              "//         key: \"X-XSRF-TOKEN\", ",
+              "//         value: cookie",
+              "//     });",
+              "",
+              "//     // pm.collectionVariables.set(\"xsrf-token\", cookie);",
+              "// });"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-xsrt-token",
+            "value": "{{xsrf-token}}",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:8000",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/user",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "user"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "hello",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/hello",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "hello"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "hello_name",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// const jar = pm.cookies.jar();",
+              "",
+              "// jar.get(\"http://localhost:8000\", \"XSRF-TOKEN\", (err, cookie) => {",
+              "//     // console.log(err, cookie);",
+              "//     pm.request.addHeader({",
+              "//         key: \"X-XSRF-TOKEN\", ",
+              "//         value: cookie",
+              "//     });",
+              "",
+              "//     // pm.collectionVariables.set(\"xsrf-token\", cookie);",
+              "// });"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.cookies.jar().clear(\"http://localhost:8000\");"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:8000",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/hello/world",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "hello", "world"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    }
+  ]
+}
